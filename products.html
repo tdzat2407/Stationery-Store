@@ -34,7 +34,14 @@
     <main id="trang-san-pham">
         <h1 class="tieu-de-trang">Tất cả sản phẩm</h1>
         <div class="bo-loc-sp">
-            <input type="text" id="o-tim-kiem" placeholder="🔍 Tìm tên vở, bút, sách,....">
+            <div class="hang-tim-va-sap-xep">
+                <input type="text" id="o-tim-kiem" placeholder="🔍 Tìm tên vở, bút, sách,....">
+                <select id="sap-xep-gia" aria-label="Sắp xếp theo giá">
+                    <option value="mac-dinh">Sắp xếp: Mặc định</option>
+                    <option value="tang-dan">Giá: Thấp đến cao</option>
+                    <option value="giam-dan">Giá: Cao đến thấp</option>
+                </select>
+            </div>
             <div class="nhom-nut-loc">
                 <button class="nut-loc dang-chon" onclick="locDanhMuc('tat-ca', this)">Tất cả</button>
                 <button class="nut-loc" onclick="locDanhMuc('campus', this)">Campus</button>

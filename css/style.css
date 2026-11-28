@@ -39,7 +39,50 @@ body{
     min-height: 100vh;
     overflow-x: hidden;
 }
+#khung-toast-calmpage {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
 
+.toast-item {
+    background-color: #27705a;
+    color: #ffffff;
+    padding: 13px 20px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(39, 112, 90, 0.25);
+    border-left: 5px solid #a8e6cf;
+    max-width: 340px;
+    line-height: 1.4;
+    animation: truotVaoToast 0.3s ease forwards;
+}
+
+.toast-item.toast-loi {
+    background-color: #c0392b;
+    border-left-color: #ffcccc;
+    box-shadow: 0 10px 25px rgba(192, 57, 43, 0.25);
+}
+
+.toast-item.toast-an {
+    animation: truotRaToast 0.3s ease forwards;
+}
+
+@keyframes truotVaoToast {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes truotRaToast {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(40px); }
+}
 /*phần hiện đầu tiên khi vào web */
 #man-hinh-chinh {
     height : calc(100vh - 45px);
@@ -108,7 +151,6 @@ body{
     border: 2px solid #27705a;
     border-radius: 999px;
     box-shadow: 0 6px 18px rgba(39, 112, 90, 0.28);
-    transition: all 0.25s ease;
 }
 
 .nut-shop-now:hover {
@@ -334,7 +376,7 @@ body{
     border-radius: 8px;
     padding: 12px;
     text-align: center;
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .hang-5-sp .o-sp {
     display: flex;
@@ -343,8 +385,8 @@ body{
 }
 
 .o-sp:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(39, 112, 90, 0.14);
 }
 
 .o-sp img {
@@ -353,8 +395,11 @@ body{
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 10px;
+    transition: transform 0.35s ease;
 }
-
+.o-sp:hover img {
+    transform: scale(1.05);
+}
 .o-sp h3 {
     font-size: 15px;
     margin-bottom: 6px;
@@ -591,10 +636,13 @@ body{
 #o-tim-kiem:focus{
     border-color: var(--xanh-bac-ha);
 }
-.nhom-nut-loc{
+.nhom-nut-loc {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 10px;
+    width: 100%;
 }
 .nut-loc{
     padding : 8px 18px;
@@ -604,7 +652,6 @@ body{
     border-radius: 20px;
     cursor: pointer;
     font-weight: 600;
-    transition: 0.25s;
 }
 .nut-loc:hover {
     background-color: var(--xanh-bac-ha);
@@ -622,6 +669,48 @@ body{
     gap: 24px ;
     margin-top: 25px ;
     width: 100%;
+}
+.hang-tim-va-sap-xep {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 14px;
+    flex-wrap: wrap;
+}
+
+.hang-tim-va-sap-xep #o-tim-kiem {
+    flex: 1;
+    min-width: 260px;
+    height: 46px;
+    margin-bottom: 0;
+}
+
+#sap-xep-gia {
+   appearance: none;
+    -webkit-appearance: none;
+    height: 46px;
+    padding: 0 40px 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid #c5ded6;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2327705a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    color: #244a3f;
+    font-size: 14.5px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#sap-xep-gia:focus,
+#sap-xep-gia:hover {
+    border-color: #27705a;
+    box-shadow: 0 4px 12px rgba(39, 112, 90, 0.12);
 }
 
 /* Thẻ sản phẩm co giãn chuẩn, căn nút bấm thẳng hàng dưới đáy */
@@ -652,11 +741,22 @@ body{
     border-radius: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.25s;
 }
 .nut-them-gio:hover {
     background-color: var(--xanh-pastel);
     color: #1f2d2d;
+}
+.nut-them-gio,
+.nut-shop-now,
+.nut-xac-nhan,
+.nut-loc {
+    transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nut-them-gio:active,
+.nut-shop-now:active,
+.nut-xac-nhan:active {
+    transform: scale(0.96);
 }
 /* --- hộp thoại chi tiết sản phẩm --- */
 .o-sp img,
@@ -823,6 +923,23 @@ body{
     position: relative;
 }
 
+@keyframes hienPopupMuot {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.khung-form,
+.khung-gio-hang,
+.khung-chi-tiet-sp {
+    animation: hienPopupMuot 0.25s ease-out;
+}
+
 .tieu-de-gio {
     text-align: center;
     color: var(--xanh-dam);
@@ -944,6 +1061,47 @@ body{
 #tong-tien-gio {
     color: #2b7a62;
     font-size: 21px;
+}
+@keyframes nayGioHang {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.28) rotate(-8deg); }
+    70%  { transform: scale(0.95) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.gio-hang-rung {
+    animation: nayGioHang 0.45s ease;
+}
+#nut-len-dau-trang {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #27705a;
+    color: #ffffff;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(39, 112, 90, 0.28);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background-color 0.2s;
+}
+
+#nut-len-dau-trang.hien-nut {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#nut-len-dau-trang:hover {
+    background-color: #1d5746;
+    transform: translateY(-3px);
 }
 /*trang contact */
 #contact-us {
@@ -1569,10 +1727,6 @@ img {
   #o-tim-kiem {
     width: 100%;
     font-size: 16px; 
-  }
-
-  .nhom-nut-loc {
-    gap: 8px;
   }
 
   .nut-loc {

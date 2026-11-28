@@ -1,3 +1,26 @@
+function hienThongBao(noiDung, laLoi = false) {
+    let khungToast = document.getElementById("khung-toast-calmpage");
+    if (!khungToast) {
+        khungToast = document.createElement("div");
+        khungToast.id = "khung-toast-calmpage";
+        document.body.appendChild(khungToast);
+    }
+
+    const theToast = document.createElement("div");
+    theToast.className = "toast-item" + (laLoi ? " toast-loi" : "");
+    theToast.innerText = noiDung;
+    khungToast.appendChild(theToast);
+
+    setTimeout(() => {
+        theToast.classList.add("toast-an");
+        setTimeout(() => theToast.remove(), 300);
+    }, 2600);
+}
+
+window.alert = function(msg) {
+    const laCanhBao = /sai|không khớp|cần đăng nhập|lỗi/i.test(msg);
+    hienThongBao(msg, laCanhBao);
+};
 const hopThoai = document.getElementById("hop-thoai-auth");
 const nutDong = document.getElementById("nut-dong-modal");
 const tieudeform = document.getElementById("tieu-de-form");
@@ -191,6 +214,12 @@ let trangHienTai = 1;
 let danhMucHienTai = "tat-ca";
 
 const oTimKiem = document.getElementById("o-tim-kiem");
+const oSapXepGia = document.getElementById("sap-xep-gia");
+
+function layGiaSoCuaSp(sp) {
+    const theGia = sp.querySelector(".gia");
+    return theGia ? (parseInt(theGia.innerText.replace(/\D/g, "")) || 0) : 0;
+}
 
 function sanPhamKhopDieuKien(sp) {
     const tuKhoa = (oTimKiem ? oTimKiem.value : "").toLowerCase().trim();
@@ -231,7 +260,18 @@ function capNhatHienThiSp(resetTrang = false) {
     if (resetTrang) trangHienTai = 1;
 
     const tatCaSp = Array.from(khungDanhSach.querySelectorAll("#danh-sach-sp .o-sp"));
-    const spHopLe = tatCaSp.filter(sanPhamKhopDieuKien);
+    let spHopLe = tatCaSp.filter(sanPhamKhopDieuKien);
+
+    // Sắp xếp theo giá nếu người dùng chọn
+    const kieuSapXep = oSapXepGia ? oSapXepGia.value : "mac-dinh";
+    if (kieuSapXep === "tang-dan") {
+        spHopLe.sort((a, b) => layGiaSoCuaSp(a) - layGiaSoCuaSp(b));
+    } else if (kieuSapXep === "giam-dan") {
+        spHopLe.sort((a, b) => layGiaSoCuaSp(b) - layGiaSoCuaSp(a));
+    }
+
+    // Cập nhật lại thứ tự thẻ sản phẩm trên giao diện
+    spHopLe.forEach(sp => khungDanhSach.appendChild(sp));
 
     const tongTrang = Math.max(1, Math.ceil(spHopLe.length / SP_MOI_TRANG));
     if (trangHienTai > tongTrang) trangHienTai = tongTrang;
@@ -262,6 +302,22 @@ function locDanhMuc(loaiCanLoc, nutDuocBam) {
     capNhatHienThiSp(true);
 }
 
+// Phần lọc tìm kiếm & sắp xếp giá
+if (oTimKiem) {
+    oTimKiem.oninput = function () {
+        capNhatHienThiSp(true);
+    };
+}
+
+if (oSapXepGia) {
+    oSapXepGia.onchange = function () {
+        capNhatHienThiSp(true);
+    };
+}
+
+if (document.getElementById("danh-sach-sp")) {
+    capNhatHienThiSp(true);
+}
 // phần lọc tìm kiếm sp
 if (oTimKiem) {
     oTimKiem.oninput = function () {
@@ -286,9 +342,14 @@ function luuVaoGioHang(ten, giaSo, anh, soLuong) {
 
     localStorage.setItem('gioHangCalmPage', JSON.stringify(gioHang));
     capNhatSoLuongTrenIcon();
-    alert(`Đã thêm ${soLuong} "${ten}" vào giỏ hàng!`);
+    const nutGioHang = document.querySelector('.gio-hang');
+    if (nutGioHang) {
+        nutGioHang.classList.remove('gio-hang-rung');
+        void nutGioHang.offsetWidth; 
+        nutGioHang.classList.add('gio-hang-rung');
+    }
+    hienThongBao(`✓ Đã thêm ${soLuong} "${ten}" vào giỏ hàng!`);
 }
-
 
 // TỰ ĐỘNG BẮT SỰ KIỆN CHO MỌI SẢN PHẨM (HIỆN TẠI & TƯƠNG LAI)
 document.addEventListener('click', function (e) {
@@ -308,7 +369,7 @@ document.addEventListener('click', function (e) {
     }
 });
 
-// 3. LOGIC POPUP CHI TIẾT SẢN PHẨM (NHIỀU ẢNH + SỐ LƯỢNG)
+// LOGIC POPUP CHI TIẾT SẢN PHẨM (NHIỀU ẢNH + SỐ LƯỢNG)
 function moChiTietSp(phanTu) {
     const theSp = phanTu.closest('.o-sp');
     const anhMacDinh = theSp.querySelector('img').getAttribute('src');
@@ -538,4 +599,26 @@ tenhienthi.addEventListener('click', function (e) {
 document.addEventListener('click', function () {
   const hop = document.querySelector('.hop-tai-khoan');
   if (hop) hop.classList.remove('mo');
+});
+
+//nut cuon len dau trang
+document.addEventListener("DOMContentLoaded", function () {
+    const nutLenDau = document.createElement("button");
+    nutLenDau.id = "nut-len-dau-trang";
+    nutLenDau.type = "button";
+    nutLenDau.title = "Lên đầu trang";
+    nutLenDau.innerHTML = "↑";
+    document.body.appendChild(nutLenDau);
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+            nutLenDau.classList.add("hien-nut");
+        } else {
+            nutLenDau.classList.remove("hien-nut");
+        }
+    });
+
+    nutLenDau.onclick = function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 });
