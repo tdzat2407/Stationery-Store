@@ -32,6 +32,19 @@ const menuUser = document.getElementById("menu-user");
 
 let cheDoHienTai = "dang-nhap";
 let dangChoThanhToan = false;
+function dongPopupMuot(modal) {
+    if (!modal || modal.style.display === "none") return;
+    const khungNoiDung = modal.querySelector(".khung-form, .khung-gio-hang, .khung-chi-tiet-sp");
+    if (khungNoiDung) {
+        khungNoiDung.classList.add("dang-dong-popup");
+        setTimeout(() => {
+            khungNoiDung.classList.remove("dang-dong-popup");
+            modal.style.display = "none";
+        }, 200);
+    } else {
+        modal.style.display = "none";
+    }
+}
 function moForm(chedo) {
     cheDoHienTai = chedo;
     hopThoai.style.display = "flex";
@@ -98,12 +111,12 @@ function moForm(chedo) {
 }
 nutDong.onclick = function()
 {
-    hopThoai.style.display = "none";
+   dongPopupMuot(hopThoai);
     dangChoThanhToan = false;
 }
 window.onclick = function(e) {
     if (e.target === hopThoai) {
-        hopThoai.style.display = "none";
+        dongPopupMuot(hopThoai);
         dangChoThanhToan = false;
     }
 };
@@ -181,7 +194,7 @@ formtaikhoan.onsubmit = function(e) {
     }
 
     formtaikhoan.reset();
-    hopThoai.style.display = "none";
+    hopThoai.style.display = dongPopupMuot(hopThoai);
     capNhatgiaodienUser();
 
     if(dangChoThanhToan){
@@ -421,7 +434,7 @@ function doiSoLuongCt(buocNhay) {
 function dongChiTietSp(event, batBuocDong = false) {
     const modal = document.getElementById('modal-chi-tiet');
     if (batBuocDong || event.target === modal) {
-        modal.style.display = 'none';
+        dongPopupMuot(modal);
     }
 }
 
@@ -456,7 +469,7 @@ function moGioHang() {
 function dongGioHang(event, batBuocDong = false) {
     const modal = document.getElementById('modal-gio-hang');
     if (batBuocDong || event.target === modal) {
-        modal.style.display = 'none';
+      dongPopupMuot(modal);
     }
 }
 
