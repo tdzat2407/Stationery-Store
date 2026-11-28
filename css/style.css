@@ -1,5 +1,5 @@
 :root {
-    --xanh-ngoc-dam:#267C68;
+    --xanh-ngoc-pastel:#267C68;
     --xanh-nhat: #bdd7d8;
     --xanh-dam: #3b4a4a;
     --nen-trang: #f7fafa;
@@ -17,6 +17,7 @@
     --cay-xo-thom : #9caf88;
     --off-white: #f7f5ef;
     --do-ca-chua :  #eb412c;
+    --xanh-ngoc-pastel: #65CDB0; 
 }
 *{
     margin : 0;
@@ -302,7 +303,7 @@ body{
     font-size: 75px;
     line-height: 1.3;
     margin-bottom: 22px;
-    color: var(--xanh-ngoc-dam);
+    color: var(--xanh-ngoc-pastel);
     text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
 }
 .chu-nhan-hero {
@@ -644,7 +645,7 @@ h2 {
 .nut-xac-nhan {
     width: 100%;
     padding: 10px;
-    background-color: var(--xanh-pastel);
+    background-color: var(--xanh-ngoc-pastel);
     color: var(--xanh-dam);
     font-weight: bold;
     border: none;
@@ -714,8 +715,8 @@ h2 {
     background-color: var(--xanh-bac-ha);
 }
 .nut-loc.dang-chon {
-    background-color: var(--xanh-pastel);
-    border-color: var(--xanh-pastel);
+    background-color: var(--xanh-ngoc-pastel);
+    border-color: var(--xanh-ngoc-pastel);
     color: #1f2d2d;
     box-shadow: 0 2px 8px rgba(110, 226, 184, 0.4);
 }
@@ -794,13 +795,13 @@ h2 {
     padding: 7px 14px;
     background-color: #eaf7f2;
     color: #2b7a62;
-    border: 1px solid var(--xanh-pastel);
+    border: 1px solid var(--xanh-ngoc-pastel);
     border-radius: 15px;
     font-weight: 600;
     cursor: pointer;
 }
 .nut-them-gio:hover {
-    background-color: var(--xanh-pastel);
+    background-color: var(--xanh-ngoc-pastel);
     color: #1f2d2d;
 }
 .nut-them-gio,
@@ -872,7 +873,7 @@ h2 {
 
 .hang-anh-nho img:hover,
 .hang-anh-nho img.dang-xem {
-    border-color: var(--xanh-pastel);
+    border-color: var(--xanh-ngoc-pastel);
     transform: scale(1.06);
 }
 
@@ -962,7 +963,7 @@ h2 {
 /* --- giỏ hàng và cập nhật số lượng --- */
 #so-luong-gio {
     background-color: var(--xanh-lo-nhat);
-    color: var(--xanh-ngoc-dam);
+    color: var(--xanh-ngoc-pastel);
     font-size: 12px;
     font-weight: bold;
     padding: 2px 7px;
@@ -1542,7 +1543,7 @@ h2 {
     margin-top: 10px;
     padding: 10px 22px;
     border-radius: 22px;
-    background: var(--xanh-pastel);
+    background: var(--xanh-ngoc-pastel);
     color: var(--xanh-dam);
     text-decoration: none;
     font-weight: bold;
@@ -1623,8 +1624,8 @@ h2 {
 }
 
 .product-page-button.current-page {
-    background-color: var(--xanh-pastel);
-    border-color: var(--xanh-pastel);
+    background-color: var(--xanh-ngoc-pastel);
+    border-color: var(--xanh-ngoc-pastel);
     color: #1f2d2d;
     box-shadow: 0 2px 8px rgba(110, 226, 184, 0.4);
 }
