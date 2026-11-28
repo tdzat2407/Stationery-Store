@@ -154,8 +154,8 @@ body{
 }
 
 .nut-shop-now:hover {
-    background-color: var(--xanh-pastel);
-    border-color: var(--xanh-pastel);
+    background-color: var(--cay-xo-thom);
+    border-color: var(--cay-xo-thom);
     color: var(--xanh-dam);
     transform: translateY(-2px);
     box-shadow: 0 8px 22px rgba(110, 226, 184, 0.45);
@@ -224,19 +224,41 @@ body{
 }
 /* Thanh menu viên thuốc góc phải */
 .cum-menu {
-    background-color: var(--xanh-xo-thom);
+    background: linear-gradient(
+        135deg,
+       rgba(168, 222, 204, 0.82),
+        rgba(178, 214, 184, 0.76)
+    );
+   backdrop-filter: blur(14px) saturate(185%);
+    -webkit-backdrop-filter: blur(14px) saturate(185%);
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+       0 10px 28px rgba(39, 112, 90, 0.2),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(39, 112, 90, 0.18);
     padding: 8px 18px;
     border-radius: 30px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+     width: fit-content;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 8px 12px;
+    padding: 8px 14px 8px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 3px 10px rgba(39, 112, 90, 0.12);
 }
 
 .cum-menu a {
     text-decoration: none;
     color: var(--xanh-dam);
     font-size: 16px;
+    font-size: 18px;
 }
 .tai-khoan {
     font-size: 14px;
@@ -244,10 +266,10 @@ body{
     cursor: pointer;
 }
 
-.gio-hang {
-    background-color: #FFFFFF;
-    padding: 4px 12px;
-    border-radius: 20px;
+.gio-hang .cum-menu {
+    background: rgba(255, 255, 255, 0.88) ;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 3px 10px rgba(39, 112, 90, 0.12);
 }
 
 .dong-chuyen-auth {
@@ -940,7 +962,7 @@ h2 {
 /* --- giỏ hàng và cập nhật số lượng --- */
 #so-luong-gio {
     background-color: var(--xanh-lo-nhat);
-    color: var(--xanh-dam);
+    color: var(--xanh-ngoc-dam);
     font-size: 12px;
     font-weight: bold;
     padding: 2px 7px;
@@ -954,7 +976,7 @@ h2 {
     max-width: 600px;
     padding: 28px;
     border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 8px rgba(39, 112, 90, 0.08);
     position: relative;
 }
 
@@ -1542,13 +1564,6 @@ h2 {
         gap: 14px;
     }
 
-    .cum-menu {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        padding: 8px 12px;
-    }
-
     #trang-about {
         margin-top: 25px;
         padding: 0 16px;
@@ -1676,21 +1691,6 @@ img {
     gap: 10px;
   }
 
-  .ten-shop {
-    font-size: 22px;
-  }
-
-  .cum-menu {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 8px 14px;
-  }
-
-  .cum-menu a {
-    font-size: 18px;
-  }
 
   .tai-khoan {
     max-width: 120px;
@@ -1955,4 +1955,68 @@ img {
   .tai-khoan {
     max-width: 90px;
   }
+}
+.ten-shop.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    pointer-events: auto;
+    background: linear-gradient(
+        135deg,
+        rgba(235, 248, 243, 0.86),
+        rgba(188, 226, 214, 0.78)
+    );
+    backdrop-filter: blur(14px) saturate(185%);
+    -webkit-backdrop-filter: blur(14px) saturate(185%);
+    padding: 6px 16px 6px 7px;
+    border-radius: 999px;
+   border: 1.5px solid rgba(255, 255, 255, 0.82) ;
+    box-shadow:
+        0 8px 24px rgba(39, 112, 90, 0.16),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.92);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ten-shop.logo:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(39, 112, 90, 0.15);
+}
+
+.logo-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #27705a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    text-align: left;
+}
+
+.logo-main {
+    font-size: 18px;
+    font-weight: 600;
+    color: #163b30;
+}
+
+.logo-main strong {
+    color: #27705a;
+    font-weight: 800;
+}
+
+.logo-sub {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: #5b726a;
+    margin-top: 2px;
 }
