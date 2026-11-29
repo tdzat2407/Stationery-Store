@@ -661,15 +661,31 @@ h2 {
     border-bottom: 1px solid #dce7e7;
 }
 #trang-san-pham {
-    max-width: 1200px;
-    margin : 40px auto;
+    margin: 35px auto 50px;
     padding: 0 30px;
+    max-width: 1200px;
+    background-color: #8fa687;
     width: 100%;
 }
 .tieu-de-trang {
+    font-family: 'Dancing Script', cursive;
+    font-size: 62px;
+    font-weight: 700;
+    color: var(--xanh-ngoc-pastel);
     text-align: center;
-    margin-bottom: 25px;
-    color: var(--xanh-dam);
+    margin: 0 auto 30px;
+    padding: 25px 20px 10px;
+    background-color: transparent;
+    letter-spacing: 0.5px;
+    width: 100%;
+}
+.dau-trang-tieu-de h1 {
+    font-family: 'Dancing Script', 'Pacifico', cursive, sans-serif;
+    font-size: 54px;
+    font-weight: 700;
+    color: #5cc9a7;
+    margin: 0;
+    letter-spacing: 0.5px;
 }
 
 .bo-loc-sp {
@@ -1185,7 +1201,7 @@ h2 {
     padding: 25px 40px 35px;
     position: relative;
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: var(--off-white);
 }
 
 .contacts {

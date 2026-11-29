@@ -234,10 +234,21 @@ function layGiaSoCuaSp(sp) {
     return theGia ? (parseInt(theGia.innerText.replace(/\D/g, "")) || 0) : 0;
 }
 
+function xoaDauTiengViet(chuoi) {
+    if (!chuoi) return "";
+    return chuoi
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .trim();
+}
+
 function sanPhamKhopDieuKien(sp) {
-    const tuKhoa = (oTimKiem ? oTimKiem.value : "").toLowerCase().trim();
+    const tuKhoa = xoaDauTiengViet(oTimKiem ? oTimKiem.value : "");
     const loaiCuaSp = sp.getAttribute("data-loai");
-    const tenSp = sp.querySelector("h3").innerText.toLocaleLowerCase();
+    const tenSp = xoaDauTiengViet(sp.querySelector("h3").innerText);
 
     const khopDanhMuc = danhMucHienTai === "tat-ca" || loaiCuaSp === danhMucHienTai;
     const khopTuKhoa = !tuKhoa || tenSp.includes(tuKhoa);
