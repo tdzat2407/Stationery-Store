@@ -205,22 +205,6 @@ formtaikhoan.onsubmit = function(e) {
   capNhatgiaodienUser();
     window.addEventListener("pageshow", capNhatgiaodienUser);
 
-//Xáo trộn sp mỗi lần mở trang products 
-function xaoTronSanPham() {
-    const luoiSp = document.getElementById('danh-sach-sp');
-    if (!luoiSp) return; 
-
-    const danhSachThe = Array.from(luoiSp.querySelectorAll('.o-sp'));
-
-    for (let i = danhSachThe.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [danhSachThe[i], danhSachThe[j]] = [danhSachThe[j], danhSachThe[i]];
-    }
-
-    danhSachThe.forEach(the => luoiSp.appendChild(the));
-}
-
-document.addEventListener('DOMContentLoaded', xaoTronSanPham);
 // chia phần products thành pages cho products.html
 const SP_MOI_TRANG = 20;
 let trangHienTai = 1;
@@ -228,6 +212,12 @@ let danhMucHienTai = "tat-ca";
 
 const oTimKiem = document.getElementById("o-tim-kiem");
 const oSapXepGia = document.getElementById("sap-xep-gia");
+const khungDanhSachGoc = document.getElementById("danh-sach-sp");
+if (khungDanhSachGoc) {
+    khungDanhSachGoc.querySelectorAll(".o-sp").forEach((sp, index) => {
+        sp.dataset.thuTuGoc = index;
+    });
+}
 
 function layGiaSoCuaSp(sp) {
     const theGia = sp.querySelector(".gia");
@@ -283,15 +273,17 @@ function capNhatHienThiSp(resetTrang = false) {
 
     if (resetTrang) trangHienTai = 1;
 
-    const tatCaSp = Array.from(khungDanhSach.querySelectorAll("#danh-sach-sp .o-sp"));
+    const tatCaSp = Array.from(khungDanhSach.querySelectorAll(".o-sp"));
     let spHopLe = tatCaSp.filter(sanPhamKhopDieuKien);
 
-    // Sắp xếp theo giá nếu người dùng chọn
+    // Sắp xếp theo giá hoặc trả về đúng thứ tự gốc ban đầu
     const kieuSapXep = oSapXepGia ? oSapXepGia.value : "mac-dinh";
     if (kieuSapXep === "tang-dan") {
         spHopLe.sort((a, b) => layGiaSoCuaSp(a) - layGiaSoCuaSp(b));
     } else if (kieuSapXep === "giam-dan") {
         spHopLe.sort((a, b) => layGiaSoCuaSp(b) - layGiaSoCuaSp(a));
+    } else {
+        spHopLe.sort((a, b) => Number(a.dataset.thuTuGoc) - Number(b.dataset.thuTuGoc));
     }
 
     // Cập nhật lại thứ tự thẻ sản phẩm trên giao diện
