@@ -219,10 +219,6 @@ body{
     color: #2B7A62;
 }
 
-/* Rê chuột vào .hop-tai-khoan sẽ hiện .menu-xo-xuong */
-.hop-tai-khoan:hover .menu-xo-xuong {
-    display: block;
-}
 /* Thanh menu viên thuốc góc phải */
 .cum-menu {
     background: linear-gradient(
@@ -289,7 +285,38 @@ body{
 .dong-chuyen-auth a:hover {
     text-decoration: underline;
 }
+/* Hộp menu ẩn mặc định */
+.menu-xo-xuong {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background-color: #ffffff;
+    min-width: 175px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(39, 112, 90, 0.14);
+    border: 1px solid #d5ebe3;
+    overflow: hidden;
+    z-index: 999;
+}
+.cum-menu .menu-xo-xuong a,
+.menu-xo-xuong a {
+    display: block;
+    padding: 10px 16px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #2f4842;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
 
+.cum-menu .menu-xo-xuong a:hover,
+.menu-xo-xuong a:hover {
+    background-color: #e4f5ee;
+    color: #1f634f;
+}
 /* Slogan & nút Shop now ở giữa */
 .noi-dung-chinh {
     position: relative;

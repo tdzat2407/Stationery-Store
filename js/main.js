@@ -127,15 +127,17 @@ function capNhatgiaodienUser () {
     {
         tenhienthi.innerText = "👤 Xin chào, " + userDaDangNhap.ten + " ▾";
         menuUser.innerHTML = `
-        <a href="#" onclick = "moForm('sua-info')">Sửa thông tin</a>
-        <a href="#" onclick = "dangXuat()">Đăng xuất</a>
+        <a href="#" onclick="moChiTietDonHangDaDat(false); return false;">Đơn hàng gần nhất</a>
+        <a href="#" onclick="moForm('sua-info'); return false;">Sửa thông tin</a>
+        <a href="#" onclick="dangXuat(); return false;">Đăng xuất</a>
         `;
     }
     else {
         tenhienthi.innerText = "👤 Xin chào ▾";
         menuUser.innerHTML = `
-        <a href="#" onclick="moForm('dang-nhap'); return false">Đăng nhập</a>
-        <a href="#" onclick="moForm('dang-ky'); return false">Đăng ký</a>
+        <a href="#" onclick="moChiTietDonHangDaDat(false); return false;">Đơn hàng gần nhất</a>
+        <a href="#" onclick="moForm('dang-nhap'); return false;">Đăng nhập</a>
+        <a href="#" onclick="moForm('dang-ky'); return false;">Đăng ký</a>
         `;
     }
 }
@@ -541,12 +543,31 @@ function xoaMonTrongGio(viTri) {
     veGiaoDienGioHang();
 }
 
+function taoModalThanhToanNeuChuaCo() {
+    let modal = document.getElementById("modal-thanh-toan-calmpage");
+    if (modal) return modal;
+
+    modal = document.createElement("div");
+    modal.id = "modal-thanh-toan-calmpage";
+    modal.className = "lop-phu-modal";
+    modal.innerHTML = `
+        <div class="khung-form" style="width: 92%; max-width: 480px; max-height: 90vh; overflow-y: auto;">
+            <span class="nut-dong" onclick="dongPopupMuot(document.getElementById('modal-thanh-toan-calmpage'))">&times;</span>
+            <div id="noi-dung-modal-thanh-toan"></div>
+        </div>
+    `;
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) dongPopupMuot(modal);
+    });
+    document.body.appendChild(modal);
+    return modal;
+}
+
 function datHangCalmPage() {
     const gioHang = JSON.parse(localStorage.getItem('gioHangCalmPage')) || [];
     if (gioHang.length === 0) return;
 
     const userHienTai = JSON.parse(localStorage.getItem('userHienTai'));
-
     if (!userHienTai) {
         alert('Bạn cần đăng nhập tài khoản trước khi thanh toán nhé!');
         dongGioHang(null, true);
@@ -557,11 +578,172 @@ function datHangCalmPage() {
         return;
     }
 
-    const tenKhach = userHienTai.ten || userHienTai.user || 'bạn';
-    alert('🎉 Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại CalmPage.');
-    localStorage.removeItem('gioHangCalmPage');
-    capNhatSoLuongTrenIcon();
     dongGioHang(null, true);
+    const modal = taoModalThanhToanNeuChuaCo();
+    const khungNoiDung = document.getElementById("noi-dung-modal-thanh-toan");
+
+    const tamTinh = gioHang.reduce((sum, item) => sum + item.gia * item.soLuong, 0);
+    const phiShip = 18000;
+    const tongThanhToan = tamTinh + phiShip;
+
+    const htmlDanhSachMon = gioHang.map(item => `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:5px 0; border-bottom:1px dashed #dce7e7; font-size:13.5px;">
+            <span style="color:#2f4842; flex:1;">${item.ten} <strong>x${item.soLuong}</strong></span>
+            <span style="font-weight:600; color:#27705a; white-space:nowrap;">${(item.gia * item.soLuong).toLocaleString("vi-VN")}đ</span>
+        </div>
+    `).join("");
+
+    khungNoiDung.innerHTML = `
+        <h2 style="text-align:center; color:#27705a; margin-bottom:16px;">Xác nhận thanh toán</h2>
+        <form id="form-xac-nhan-don">
+            <div class="nhom-nhap">
+                <label>Họ tên người nhận:</label>
+                <input type="text" id="tt-ho-ten" value="${userHienTai.ten || ""}" required>
+            </div>
+            <div class="nhom-nhap">
+                <label>Số điện thoại:</label>
+                <input type="tel" id="tt-sdt" placeholder="Ví dụ: 0909 123 456" required>
+            </div>
+            <div class="nhom-nhap">
+                <label>Địa chỉ giao hàng:</label>
+                <input type="text" id="tt-dia-chi" placeholder="Số nhà, đường, phường/xã, quận/huyện..." required>
+            </div>
+            <div class="nhom-nhap">
+                <label>Phương thức thanh toán:</label>
+                <select id="tt-phuong-thuc" style="width:100%; padding:10px 12px; border:1px solid #CBDADA; border-radius:8px; background:#fff;">
+                    <option value="Thanh toán khi nhận hàng (COD)">Thanh toán khi nhận hàng (COD)</option>
+                    <option value="Chuyển khoản ngân hàng / Ví điện tử">Chuyển khoản ngân hàng / Ví điện tử</option>
+                </select>
+            </div>
+
+            <!-- Bảng kê chi tiết món + phí ship 18k đặt ngay trước nút Hoàn tất -->
+            <div style="background:#f7f5ef; padding:12px 14px; border-radius:12px; margin:16px 0; border:1px solid #dce7e7;">
+                <div style="font-weight:700; font-size:14px; color:#163b30; margin-bottom:6px;">Chi tiết đơn hàng:</div>
+                ${htmlDanhSachMon}
+                <div style="display:flex; justify-content:space-between; font-size:13.5px; color:#526363; padding-top:8px;">
+                    <span>Tạm tính:</span>
+                    <span>${tamTinh.toLocaleString("vi-VN")}đ</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:13.5px; color:#526363; padding-top:4px;">
+                    <span>Phí vận chuyển:</span>
+                    <span>${phiShip.toLocaleString("vi-VN")}đ</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:15.5px; font-weight:700; color:#163b30; border-top:1px solid #cbdada; margin-top:8px; padding-top:8px;">
+                    <span>Tổng thanh toán:</span>
+                    <span style="color:#b84a27; font-size:18px;">${tongThanhToan.toLocaleString("vi-VN")}đ</span>
+                </div>
+            </div>
+
+            <button type="submit" class="nut-xac-nhan">Hoàn tất đặt hàng</button>
+        </form>
+    `;
+
+    modal.style.display = "flex";
+
+    document.getElementById("form-xac-nhan-don").onsubmit = function (e) {
+        e.preventDefault();
+        const userDangNhap = JSON.parse(localStorage.getItem("userHienTai"));
+        if (!userDangNhap) return;
+
+        const donVuaDat = {
+            taiKhoan: userDangNhap.user,
+            maDon: "CP" + Math.floor(100000 + Math.random() * 900000),
+            thoiGian: new Date().toLocaleString("vi-VN"),
+            nguoiNhan: document.getElementById("tt-ho-ten").value.trim(),
+            sdt: document.getElementById("tt-sdt").value.trim(),
+            diaChi: document.getElementById("tt-dia-chi").value.trim(),
+            phuongThuc: document.getElementById("tt-phuong-thuc").value,
+            danhSachMon: gioHang,
+            tamTinh: tamTinh,
+            phiShip: phiShip,
+            tongTien: tongThanhToan
+        };
+
+        localStorage.setItem("donHangGanNhatCalmPage", JSON.stringify(donVuaDat));
+        localStorage.removeItem("gioHangCalmPage");
+        capNhatSoLuongTrenIcon();
+
+        hienThongBao("🎉 Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại CalmPage.");
+        moChiTietDonHangDaDat(true);
+    };
+}
+
+function moChiTietDonHangDaDat(vuaDatXong = false) {
+    const modal = taoModalThanhToanNeuChuaCo();
+    const khungNoiDung = document.getElementById("noi-dung-modal-thanh-toan");
+    const userHienTai = JSON.parse(localStorage.getItem("userHienTai"));
+
+    if (!userHienTai) {
+        khungNoiDung.innerHTML = `
+            <h2 style="text-align:center; color:#27705a; margin-bottom:12px;">Đơn hàng gần nhất</h2>
+            <p style="text-align:center; color:#526363; font-size:15px; padding:28px 10px;">
+                Bạn đăng nhập/ đăng ký trước nhé
+            </p>
+        `;
+        modal.style.display = "flex";
+        return;
+    }
+
+    const don = JSON.parse(localStorage.getItem("donHangGanNhatCalmPage"));
+
+    if (!don || don.taiKhoan !== userHienTai.user) {
+        khungNoiDung.innerHTML = `
+            <h2 style="text-align:center; color:#27705a; margin-bottom:12px;">Đơn hàng gần nhất</h2>
+            <p style="text-align:center; color:#7A8F8F; font-size:15px; padding:28px 10px;">
+                Chưa có đơn hàng nào
+            </p>
+        `;
+        modal.style.display = "flex";
+        return;
+    }
+
+    const phiShipHienThi = don.phiShip !== undefined ? don.phiShip : 18000;
+    const tamTinhHienThi = don.tamTinh !== undefined ? don.tamTinh : (don.tongTien - phiShipHienThi);
+
+    const htmlDanhSachMon = don.danhSachMon.map(sp => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px dashed #e2ecec; font-size:13.5px;">
+            <span>${sp.ten} <strong>x${sp.soLuong}</strong></span>
+            <span style="font-weight:600; color:#27705a;">${(sp.gia * sp.soLuong).toLocaleString("vi-VN")}đ</span>
+        </div>
+    `).join("");
+
+    khungNoiDung.innerHTML = `
+        <div style="text-align:center; margin-bottom:14px;">
+            <span style="display:inline-block; background:#eaf7f2; color:#27705a; font-weight:700; font-size:12px; padding:4px 12px; border-radius:999px; margin-bottom:6px;">
+                ${vuaDatXong ? "✓ ĐẶT HÀNG THÀNH CÔNG" : "📦 THÔNG TIN ĐƠN HÀNG"}
+            </span>
+            <h2 style="color:#163b30; font-size:21px; margin:0;">Mã đơn: #${don.maDon}</h2>
+            <p style="font-size:12.5px; color:#6c827b; margin-top:4px;">Thời gian đặt: ${don.thoiGian}</p>
+        </div>
+
+        <div style="background:#f7f5ef; padding:12px 14px; border-radius:10px; font-size:13.5px; line-height:1.6; margin-bottom:12px;">
+            <div><strong>Người nhận:</strong> ${don.nguoiNhan} (${don.sdt})</div>
+            <div><strong>Địa chỉ:</strong> ${don.diaChi}</div>
+            <div><strong>Thanh toán:</strong> ${don.phuongThuc}</div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <div style="font-weight:700; font-size:14px; margin-bottom:6px; color:#163b30;">Sản phẩm đã đặt:</div>
+            ${htmlDanhSachMon}
+        </div>
+
+        <div style="border-top:1px solid #dce7e7; padding-top:8px; font-size:13.5px; color:#526363;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span>Tạm tính:</span>
+                <span>${tamTinhHienThi.toLocaleString("vi-VN")}đ</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <span>Phí vận chuyển:</span>
+                <span>${phiShipHienThi.toLocaleString("vi-VN")}đ</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:700; color:#163b30;">
+                <span>Tổng cộng:</span>
+                <span style="color:#b84a27; font-size:19px;">${don.tongTien.toLocaleString("vi-VN")}đ</span>
+            </div>
+        </div>
+    `;
+
+    modal.style.display = "flex";
 }
 // XỬ LÝ FORM LIÊN HỆ TRÊN TRANG CONTACT.HTML
 
